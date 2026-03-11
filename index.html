@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilgrim — Customer Journey Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6E2C;
+    --bg: #0D0D0D;
+    --bg2: #141414;
+    --bg3: #1A1A1A;
+    --surface: #1E1E1E;
+    --border: #2A2A2A;
+    --text: #E8E2D6;
+    --text-muted: #7A7268;
+    --text-dim: #4A453E;
+    --accent-blue: #4A90D9;
+    --accent-green: #5BA85A;
+    --accent-red: #C05050;
+    --accent-purple: #8B6DB0;
+
+    --stage1: #C9A84C;
+    --stage2: #4A90D9;
+    --stage3: #5BA85A;
+    --stage4: #B07A4A;
+    --stage5: #8B6DB0;
+    --stage6: #C05050;
+    --stage7: #4A9090;
+    --stage8: #90904A;
+    --stage9: #9050C0;
+    --stage10: #509050;
+    --stage11: #C06050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 60px 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .header-left { display: flex; flex-direction: column; gap: 8px; }
+
+  .header-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .header-title span { color: var(--gold); }
+
+  .header-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .header-meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--bg2);
+  }
+
+  .legend-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-right: 4px;
+  }
+
+  .legend-items { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Emotion chart ── */
+  .emotion-container {
+    padding: 32px 60px 0;
+    background: var(--bg);
+  }
+
+  .emotion-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .emotion-chart-wrap {
+    position: relative;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .emotion-chart { 
+    min-width: 1200px;
+    height: 120px; 
+    position: relative; 
+  }
+
+  .emotion-chart svg { width: 100%; height: 100%; overflow: visible; }
+
+  /* ── Journey grid ── */
+  .journey-wrap {
+    overflow-x: auto;
+    padding: 32px 0 48px;
+  }
+
+  .journey-grid {
+    min-width: 1320px;
+    display: grid;
+    grid-template-columns: 120px repeat(11, 1fr);
+    grid-template-rows: auto;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    margin: 0 60px;
+  }
+
+  /* Row labels */
+  .row-label {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+  }
+
+  .row-label-icon {
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .row-label-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Stage header */
+  .stage-header {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 14px 12px;
+    background: var(--bg2);
+  }
+
+  .stage-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+
+  .stage-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .stage-bar {
+    height: 2px;
+    border-radius: 1px;
+    margin-top: 8px;
+  }
+
+  /* Cells */
+  .cell {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px;
+    vertical-align: top;
+    background: var(--bg);
+  }
+
+  .cell-items {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .cell-item {
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.45;
+    padding-left: 10px;
+    position: relative;
+  }
+
+  .cell-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-dim);
+  }
+
+  .cell-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Pain point cells */
+  .cell.pain .cell-item::before { background: var(--accent-red); }
+  .cell.pain { background: rgba(192, 80, 80, 0.03); }
+
+  /* Opportunity cells */
+  .cell.opp .cell-item::before { background: var(--gold); }
+  .cell.opp { background: rgba(201, 168, 76, 0.03); }
+
+  /* Touchpoint cells */
+  .cell.touch .cell-item::before { background: var(--accent-blue); }
+
+  /* Actions cells */
+  .cell.action .cell-item::before { background: var(--accent-green); }
+
+  /* Thought cells */
+  .cell.thought {
+    background: rgba(139, 109, 176, 0.03);
+  }
+  .cell.thought .cell-item { font-style: italic; color: var(--text-muted); }
+  .cell.thought .cell-item::before { background: var(--accent-purple); }
+
+  /* ── Emotion pill ── */
+  .emotion-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .emotion-emoji { font-size: 14px; }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    background: var(--bg2);
+  }
+
+  .footer-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-item {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .footer-item::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* Divider between rows */
+  .row-divider {
+    grid-column: 1 / -1;
+    height: 0;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { height: 4px; width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">Customer Journey Map</div>
+    <div class="header-title">PILGRIM<span>.</span></div>
+    <div class="header-subtitle">Интерактивный 3D-тур к Каабе — полный путь пользователя</div>
+  </div>
+  <div class="header-meta">
+    <div class="header-meta-item">PRODUCT — Pilgrim by Datum</div>
+    <div class="header-meta-item">PERSONA — Паломник / Любознательный исследователь</div>
+    <div class="header-meta-item">PLATFORM — Web (Mobile + Desktop)</div>
+    <div class="header-meta-item">DATE — Март 2026</div>
+  </div>
+</div>
+
+<!-- ── LEGEND ── -->
+<div class="legend">
+  <span class="legend-label">Обозначения:</span>
+  <div class="legend-items">
+    <div class="legend-item"><div class="legend-dot" style="background:#5BA85A"></div>Действия пользователя</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4A90D9"></div>Точки контакта (UI)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8B6DB0"></div>Мысли / Ожидания</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#C05050"></div>Боли и барьеры</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#C9A84C"></div>Возможности роста</div>
+  </div>
+</div>
+
+<!-- ── EMOTION CHART ── -->
+<div class="emotion-container">
+  <div class="emotion-header">Эмоциональная кривая пользователя</div>
+  <div class="emotion-chart-wrap">
+    <div class="emotion-chart">
+      <svg viewBox="0 0 1320 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.15"/>
+            <stop offset="50%" stop-color="#5BA85A" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="0" y1="20" x2="1320" y2="20" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="0" y1="60" x2="1320" y2="60" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="0" y1="100" x2="1320" y2="100" stroke="#2A2A2A" stroke-width="0.5"/>
+
+        <!-- Labels -->
+        <text x="4" y="17" fill="#4A453E" font-size="8" font-family="IBM Plex Mono">😊 Позитив</text>
+        <text x="4" y="57" fill="#4A453E" font-size="8" font-family="IBM Plex Mono">😐 Нейтрально</text>
+        <text x="4" y="97" fill="#4A453E" font-size="8" font-family="IBM Plex Mono">😟 Негатив</text>
+
+        <!-- Stage dividers -->
+        <line x1="120" y1="0" x2="120" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="240" y1="0" x2="240" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="360" y1="0" x2="360" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="480" y1="0" x2="480" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="600" y1="0" x2="600" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="720" y1="0" x2="720" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="840" y1="0" x2="840" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="960" y1="0" x2="960" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="1080" y1="0" x2="1080" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+        <line x1="1200" y1="0" x2="1200" y2="120" stroke="#2A2A2A" stroke-width="0.5"/>
+
+        <!-- Emotion curve path: points per stage center -->
+        <!-- Stage centers: 60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140, 1260 -->
+        <!-- Emotions (y-values, 20=happy, 60=neutral, 100=sad):
+          1. Карта (neutral-positive) → 40
+          2. Вход (excited) → 30
+          3. Загрузка (anxious) → 75
+          4. Онбординг (wow) → 25
+          5. Исследование (curious/happy) → 30
+          6. POI (engaged) → 22
+          7. Ассистент (impressed) → 20
+          8. Тур (peak delight) → 18
+          9. Фото+детали (absorbed) → 22
+          10. Аудио (serene) → 25
+          11. Возврат (satisfied) → 35
+        -->
+        <path 
+          d="M 60,45 C 90,42 130,36 180,32 C 220,28 260,70 300,75 C 340,80 380,28 420,26 C 460,24 500,28 540,26 C 580,24 620,24 660,22 C 700,20 740,20 780,18 C 820,16 860,20 900,20 C 940,20 980,22 1020,23 C 1060,24 1100,28 1140,26 C 1180,24 1220,32 1260,35"
+          fill="none" stroke="url(#curveGrad)" stroke-width="0" />
+        <path 
+          d="M 60,45 C 90,42 130,36 180,32 C 220,28 260,70 300,75 C 340,80 380,28 420,26 C 460,24 500,28 540,26 C 580,24 620,24 660,22 C 700,20 740,20 780,18 C 820,16 860,20 900,20 C 940,20 980,22 1020,23 C 1060,24 1100,28 1140,26 C 1180,24 1220,32 1260,35
+          L 1260,120 L 60,120 Z"
+          fill="url(#curveGrad)" />
+        <path 
+          d="M 60,45 C 90,42 130,36 180,32 C 220,28 260,70 300,75 C 340,80 380,28 420,26 C 460,24 500,28 540,26 C 580,24 620,24 660,22 C 700,20 740,20 780,18 C 820,16 860,20 900,20 C 940,20 980,22 1020,23 C 1060,24 1100,28 1140,26 C 1180,24 1220,32 1260,35"
+          fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Dots -->
+        <circle cx="60" cy="45" r="4" fill="#C9A84C"/>
+        <circle cx="180" cy="32" r="4" fill="#4A90D9"/>
+        <circle cx="300" cy="75" r="4" fill="#C05050"/> <!-- Pain: loading -->
+        <circle cx="420" cy="26" r="4" fill="#5BA85A"/>
+        <circle cx="540" cy="26" r="4" fill="#5BA85A"/>
+        <circle cx="660" cy="22" r="4" fill="#8B6DB0"/>
+        <circle cx="780" cy="18" r="4" fill="#C9A84C"/>
+        <circle cx="900" cy="18" r="4" fill="#C9A84C"/>
+        <circle cx="1020" cy="23" r="4" fill="#5BA85A"/>
+        <circle cx="1140" cy="26" r="4" fill="#4A90D9"/>
+        <circle cx="1260" cy="35" r="4" fill="#C9A84C"/>
+
+        <!-- Emoji labels -->
+        <text x="50" y="42" font-size="13" text-anchor="middle">😊</text>
+        <text x="170" y="29" font-size="13" text-anchor="middle">🤩</text>
+        <text x="290" y="72" font-size="13" text-anchor="middle">😰</text>
+        <text x="410" y="23" font-size="13" text-anchor="middle">✨</text>
+        <text x="530" y="23" font-size="13" text-anchor="middle">🔍</text>
+        <text x="650" y="19" font-size="13" text-anchor="middle">📍</text>
+        <text x="770" y="15" font-size="13" text-anchor="middle">💬</text>
+        <text x="890" y="15" font-size="13" text-anchor="middle">🕌</text>
+        <text x="1010" y="20" font-size="13" text-anchor="middle">📸</text>
+        <text x="1130" y="23" font-size="13" text-anchor="middle">🔊</text>
+        <text x="1250" y="32" font-size="13" text-anchor="middle">🗺️</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ── JOURNEY GRID ── -->
+<div class="journey-wrap">
+<div class="journey-grid">
+
+  <!-- ══════════════════════════════════ ROW: STAGE HEADERS ══════════════════════════════════ -->
+  <div class="row-label" style="background: var(--bg); border-right:1px solid #2A2A2A;">
+    <div>
+      <div class="row-label-text" style="color:var(--gold); font-size:10px;">ЭТАПЫ</div>
+    </div>
+  </div>
+
+  <!-- Stage 1 -->
+  <div class="stage-header">
+    <div class="stage-num">01</div>
+    <div class="stage-name" style="color:var(--stage1)">Карта<br>Мекки</div>
+    <div class="stage-bar" style="background:var(--stage1)"></div>
+  </div>
+  <!-- Stage 2 -->
+  <div class="stage-header">
+    <div class="stage-num">02</div>
+    <div class="stage-name" style="color:var(--stage2)">Вход в<br>3D-сцену</div>
+    <div class="stage-bar" style="background:var(--stage2)"></div>
+  </div>
+  <!-- Stage 3 -->
+  <div class="stage-header">
+    <div class="stage-num">03</div>
+    <div class="stage-name" style="color:var(--stage3)">Загрузка<br>и сплэш</div>
+    <div class="stage-bar" style="background:var(--stage3)"></div>
+  </div>
+  <!-- Stage 4 -->
+  <div class="stage-header">
+    <div class="stage-num">04</div>
+    <div class="stage-name" style="color:var(--stage4)">Онбординг<br>и откровение</div>
+    <div class="stage-bar" style="background:var(--stage4)"></div>
+  </div>
+  <!-- Stage 5 -->
+  <div class="stage-header">
+    <div class="stage-num">05</div>
+    <div class="stage-name" style="color:var(--stage5)">Свободное<br>исследование</div>
+    <div class="stage-bar" style="background:var(--stage5)"></div>
+  </div>
+  <!-- Stage 6 -->
+  <div class="stage-header">
+    <div class="stage-num">06</div>
+    <div class="stage-name" style="color:var(--stage6)">Взаимодействие<br>с POI</div>
+    <div class="stage-bar" style="background:var(--stage6)"></div>
+  </div>
+  <!-- Stage 7 -->
+  <div class="stage-header">
+    <div class="stage-num">07</div>
+    <div class="stage-name" style="color:var(--stage7)">Диалог с<br>ИИ-гидом</div>
+    <div class="stage-bar" style="background:var(--stage7)"></div>
+  </div>
+  <!-- Stage 8 -->
+  <div class="stage-header">
+    <div class="stage-num">08</div>
+    <div class="stage-name" style="color:var(--stage8)">Виртуальный<br>хадж-тур</div>
+    <div class="stage-bar" style="background:var(--stage8)"></div>
+  </div>
+  <!-- Stage 9 -->
+  <div class="stage-header">
+    <div class="stage-num">09</div>
+    <div class="stage-name" style="color:var(--stage9)">Фото и<br>детали</div>
+    <div class="stage-bar" style="background:var(--stage9)"></div>
+  </div>
+  <!-- Stage 10 -->
+  <div class="stage-header">
+    <div class="stage-num">10</div>
+    <div class="stage-name" style="color:var(--stage10)">Аудио и<br>настройки</div>
+    <div class="stage-bar" style="background:var(--stage10)"></div>
+  </div>
+  <!-- Stage 11 -->
+  <div class="stage-header">
+    <div class="stage-num">11</div>
+    <div class="stage-name" style="color:var(--stage11)">Возврат и<br>повтор</div>
+    <div class="stage-bar" style="background:var(--stage11)"></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════ ROW: ДЕЙСТВИЯ ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">🖱️</div>
+    <div class="row-label-text">Действия пользователя</div>
+  </div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Открывает веб-приложение по ссылке</div>
+    <div class="cell-item">Видит 3D-карту региона Мекки</div>
+    <div class="cell-item">Вращает/масштабирует карту жестами</div>
+    <div class="cell-item">Замечает активный маркер Каабы</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Нажимает на маркер Каабы</div>
+    <div class="cell-item">Браузер переходит на /kaaba</div>
+    <div class="cell-item">3D-канвас начинает загрузку</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Наблюдает анимацию прогресса (0→100%)</div>
+    <div class="cell-item">Видит preview GLB с волновым шейдером</div>
+    <div class="cell-item">Ждёт полной загрузки Gaussian Splat (~600MB)</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Сплэш-экран исчезает</div>
+    <div class="cell-item">Видит онбординг-оверлей с логотипом и подсказкой</div>
+    <div class="cell-item">Первый тап/свайп — онбординг закрывается</div>
+    <div class="cell-item">Получает приветственное сообщение ИИ</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Перетаскивает сцену для вращения</div>
+    <div class="cell-item">Переключает режим орбита/вид от 1-го лица</div>
+    <div class="cell-item">Масштабирует сцену пинчем</div>
+    <div class="cell-item">Открывает меню (гамбургер)</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Замечает маркеры достопримечательностей</div>
+    <div class="cell-item">Нажимает на иконку POI (Чёрный камень, Дверь…)</div>
+    <div class="cell-item">Камера плавно летит к объекту (3 сек)</div>
+    <div class="cell-item">Читает нарратив ИИ про достопримечательность</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Открывает чат-панель (свайп вверх)</div>
+    <div class="cell-item">Вводит вопрос или нажимает подсказку</div>
+    <div class="cell-item">Читает streaming-ответ ИИ</div>
+    <div class="cell-item">Нажимает на chip-подсказки под ответом</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Нажимает «Начать тур по Хаджу»</div>
+    <div class="cell-item">Следит за камерой, которая переходит по 10 точкам</div>
+    <div class="cell-item">Управляет навигацией ← / → на клавиатуре</div>
+    <div class="cell-item">Ставит тур на паузу и возобновляет</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Нажимает на фото в сообщении ИИ</div>
+    <div class="cell-item">Просматривает галерею в полный экран</div>
+    <div class="cell-item">Листает фото ← / →</div>
+    <div class="cell-item">Закрывает галерею свайпом вниз</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Открывает меню (гамбургер)</div>
+    <div class="cell-item">Включает фоновую музыку / голос ИИ</div>
+    <div class="cell-item">Меняет размер шрифта чата</div>
+    <div class="cell-item">Выбирает голос ассистента</div>
+  </div></div>
+
+  <div class="cell action"><div class="cell-items">
+    <div class="cell-item">Нажимает «Карта Мекки» в меню</div>
+    <div class="cell-item">Возвращается на GlobalMap</div>
+    <div class="cell-item">Исследует другие локации (недоступны)</div>
+    <div class="cell-item">Делится ссылкой с другими</div>
+  </div></div>
+
+
+  <!-- ══════════════════════════════════ ROW: TOUCHPOINTS ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">📱</div>
+    <div class="row-label-text">Точки контакта (UI)</div>
+  </div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">GlobalMap (Three.js GLB)</div>
+    <div class="cell-item">5 маркеров локаций (1 активный)</div>
+    <div class="cell-item">Жесты: drag, pinch-zoom, scroll</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">Маркер Каабы (кликабельная иконка)</div>
+    <div class="cell-item">URL-навигация / router push</div>
+    <div class="cell-item">SceneCanvas — инициализация Three.js</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">SplashScreen (прогресс 0–100%)</div>
+    <div class="cell-item">SceneProgressBar (бар загрузки)</div>
+    <div class="cell-item">Preview GLB с шейдером волны</div>
+    <div class="cell-item">Reveal-анимация (3 сек переход)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">OnboardingOverlay (лого + CTA)</div>
+    <div class="cell-item">AssistantHud (нижняя панель)</div>
+    <div class="cell-item">Стартовое сообщение от /api/config</div>
+    <div class="cell-item">TellerAssistant ball (анимация)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">SceneCanvas (Gaussian Splat)</div>
+    <div class="cell-item">OrbitCameraControls / FirstPersonControls</div>
+    <div class="cell-item">MenuOverlay (гамбургер)</div>
+    <div class="cell-item">ActionButton (переключение режимов)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">PoiMarkerManager (HTML overlays)</div>
+    <div class="cell-item">Иконки достопримечательностей (PNG @2x)</div>
+    <div class="cell-item">SightNavigatorPanel (переходы)</div>
+    <div class="cell-item">CameraDirector (flythrough)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">AssistantChatPanel (bottom sheet)</div>
+    <div class="cell-item">ChatInput (текст + stop)</div>
+    <div class="cell-item">Suggestions (chips-подсказки)</div>
+    <div class="cell-item">AssistantMessage (streaming Markdown)</div>
+    <div class="cell-item">LoadingText (анимация «думаю…»)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">VirtualTour state machine</div>
+    <div class="cell-item">10 остановок по SightId</div>
+    <div class="cell-item">TellerAssistant ball (ведёт камеру)</div>
+    <div class="cell-item">Chip: «Стоп тур», «Следующий», «Предыдущий»</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">PhotoGallery (сетка миниатюр)</div>
+    <div class="cell-item">PhotoViewer (полный экран, ← →)</div>
+    <div class="cell-item">PhotoWidget (photo-highlight в чате)</div>
+    <div class="cell-item">ResponsiveImage (@2x srcSet)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">MenuOverlay (аудио-тоглы)</div>
+    <div class="cell-item">SwitchControl (Voice / Music)</div>
+    <div class="cell-item">SettingsList (размер шрифта)</div>
+    <div class="cell-item">Gemini TTS (7 голосов)</div>
+    <div class="cell-item">3 музыкальных трека (MP3)</div>
+  </div></div>
+
+  <div class="cell touch"><div class="cell-items">
+    <div class="cell-item">MenuOverlay → кнопка «Карта Мекки»</div>
+    <div class="cell-item">GlobalMap с 4 неактивными маркерами</div>
+    <div class="cell-item">localStorage (sessionId, appConfig)</div>
+  </div></div>
+
+
+  <!-- ══════════════════════════════════ ROW: МЫСЛИ ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">💭</div>
+    <div class="row-label-text">Мысли и ожидания</div>
+  </div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Что это такое? Интерактивная карта Мекки?»</div>
+    <div class="cell-item">«Почему другие маркеры серые?»</div>
+    <div class="cell-item">«Мне нужно нажать на Каабу?»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«О, это 3D-тур — интересно!»</div>
+    <div class="cell-item">«Что меня ждёт внутри?»</div>
+    <div class="cell-item">«Как это будет выглядеть?»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Почему так долго грузится?»</div>
+    <div class="cell-item">«Это вообще работает?»</div>
+    <div class="cell-item">«Хоть бы скорее загрузилось…»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Вау, это реальная Кааба в 3D!»</div>
+    <div class="cell-item">«Это выглядит как настоящее фото»</div>
+    <div class="cell-item">«Что за шар впереди меня?»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Как это управляется?»</div>
+    <div class="cell-item">«Могу я подойти ближе к воротам?»</div>
+    <div class="cell-item">«Это вид от первого лица реален!»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Что такое Хиджр Исмаил?»</div>
+    <div class="cell-item">«Где Чёрный камень?»</div>
+    <div class="cell-item">«Я хочу узнать про каждый угол Каабы»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«ИИ знает историю Ислама?»</div>
+    <div class="cell-item">«Могу я спросить на арабском?»</div>
+    <div class="cell-item">«Этот гид как Дэвид Аттенборо 😄»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Это как настоящее паломничество»</div>
+    <div class="cell-item">«Хочу показать это своей семье»</div>
+    <div class="cell-item">«Мне нужно запомнить порядок тавафа»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Хочу сохранить это фото»</div>
+    <div class="cell-item">«Никогда не видел Каабу так близко»</div>
+    <div class="cell-item">«Это как быть там физически»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Голос ИИ очень приятный»</div>
+    <div class="cell-item">«Фоновые звуки создают атмосферу»</div>
+    <div class="cell-item">«Я хочу слушать с наушниками»</div>
+  </div></div>
+
+  <div class="cell thought"><div class="cell-items">
+    <div class="cell-item">«Мина, Арафат — когда они откроются?»</div>
+    <div class="cell-item">«Я вернусь сюда перед Хаджем»</div>
+    <div class="cell-item">«Нужно поделиться с братом»</div>
+  </div></div>
+
+
+  <!-- ══════════════════════════════════ ROW: ЭМОЦИЯ ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">❤️</div>
+    <div class="row-label-text">Эмоция</div>
+  </div>
+
+  <div class="cell" style="background:var(--bg)"><div class="cell-items" style="align-items:flex-start">
+    <span class="emotion-pill" style="border-color:#C9A84C44"><span class="emotion-emoji">😊</span><span style="color:var(--text-muted)">Любопытство</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#4A90D944"><span class="emotion-emoji">🤩</span><span style="color:var(--text-muted)">Восторг</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#C0505044"><span class="emotion-emoji">😰</span><span style="color:var(--text-muted)">Тревога / ожидание</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#5BA85A44"><span class="emotion-emoji">✨</span><span style="color:var(--text-muted)">Трепет / Вау-эффект</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#8B6DB044"><span class="emotion-emoji">🔍</span><span style="color:var(--text-muted)">Любознательность</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#4A909044"><span class="emotion-emoji">📍</span><span style="color:var(--text-muted)">Вовлечённость</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#C9A84C44"><span class="emotion-emoji">💬</span><span style="color:var(--text-muted)">Впечатление / Доверие</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#C9A84C44"><span class="emotion-emoji">🕌</span><span style="color:var(--text-muted)">Духовное погружение</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#9050C044"><span class="emotion-emoji">📸</span><span style="color:var(--text-muted)">Поглощённость</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#50905044"><span class="emotion-emoji">🔊</span><span style="color:var(--text-muted)">Умиротворение</span></span>
+  </div></div>
+  <div class="cell" style="background:var(--bg)"><div class="cell-items">
+    <span class="emotion-pill" style="border-color:#C0605044"><span class="emotion-emoji">🗺️</span><span style="color:var(--text-muted)">Удовлетворение + Желание вернуться</span></span>
+  </div></div>
+
+
+  <!-- ══════════════════════════════════ ROW: БОЛИ ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">⚠️</div>
+    <div class="row-label-text">Боли и барьеры</div>
+  </div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">4 из 5 локаций недоступны — ощущение незавершённости</div>
+    <div class="cell-item">Непонятно, что делать дальше</div>
+    <div class="cell-item">Нет вводного текста / контекста продукта</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Отсутствие анимации перехода (резкий переход на /kaaba)</div>
+    <div class="cell-item">Нет индикатора начала загрузки сцены</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Долгая загрузка (~600 MB LFS) без объяснения причины</div>
+    <div class="cell-item">Preview-шейдер может казаться глюком</div>
+    <div class="cell-item">Нет прогресс-скелетона — белый экран может путать</div>
+    <div class="cell-item">Пользователь может закрыть вкладку до загрузки</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Онбординг не объясняет наличие ИИ-гида</div>
+    <div class="cell-item">Подсказка по жестам слишком краткая</div>
+    <div class="cell-item">Стартовое сообщение ИИ появляется не сразу</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Нет обучения режимам камеры</div>
+    <div class="cell-item">Первый вид может быть «не тем» углом</div>
+    <div class="cell-item">POI-маркеры не видны пока не повернёшься</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Маркеры скрываются из-за occlusion — можно пропустить</div>
+    <div class="cell-item">Нет подсветки активного POI</div>
+    <div class="cell-item">Камера может телепортировать неожиданно</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Панель чата перекрывает 3D-сцену на половину экрана</div>
+    <div class="cell-item">Микрофон (STT) задокументирован, но не доступен пользователям</div>
+    <div class="cell-item">Нет истории диалогов при перезагрузке</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Нет прогресс-бара тура (шаг 3 из 10)</div>
+    <div class="cell-item">Клавиатурная навигация ← → не очевидна на мобайле</div>
+    <div class="cell-item">Паузу нельзя сделать одним нажатием</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Фото нельзя скачать / поделиться</div>
+    <div class="cell-item">Нет зума внутри PhotoViewer</div>
+    <div class="cell-item">Подписи к фото отсутствуют</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Звук выключен по умолчанию — пользователь может не знать о голосе</div>
+    <div class="cell-item">Настройки разбросаны по меню, нет единого экрана</div>
+    <div class="cell-item">Выбор голоса скрыт глубоко в dev-панели</div>
+  </div></div>
+
+  <div class="cell pain"><div class="cell-items">
+    <div class="cell-item">Мина, Арафат, Муздалифа недоступны — нет дорожной карты</div>
+    <div class="cell-item">Нет push-уведомлений о новом контенте</div>
+    <div class="cell-item">Нет механизма «продолжить с места»</div>
+  </div></div>
+
+
+  <!-- ══════════════════════════════════ ROW: ВОЗМОЖНОСТИ ══════════════════════════════════ -->
+  <div class="row-label">
+    <div class="row-label-icon">💡</div>
+    <div class="row-label-text">Возможности роста</div>
+  </div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Добавить вступительный экран: «Путешествие к Каабе»</div>
+    <div class="cell-item">Показать дорожную карту будущих локаций</div>
+    <div class="cell-item">Добавить туториал-подсказку «Начни с Каабы»</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Плавная анимация «телепортации» при переходе</div>
+    <div class="cell-item">Показать превью 3D-сцены до клика на маркер</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Показать контентный тизер пока грузится (история Каабы)</div>
+    <div class="cell-item">Pre-fetch на idle connection (Service Worker)</div>
+    <div class="cell-item">Прогрессивная загрузка: сначала низкое качество</div>
+    <div class="cell-item">Объяснить: «Загружаем 600MB детальной модели»</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Онбординг из 3 шагов: управление + POI + ИИ</div>
+    <div class="cell-item">Анимированный туториал жестов</div>
+    <div class="cell-item">Автопредложение «Начать тур?» через 5 сек</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Стартовый угол камеры = самый красивый вид</div>
+    <div class="cell-item">Пульсирующие маркеры POI в первые 10 сек</div>
+    <div class="cell-item">Мини-карта сцены для ориентации</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Подсветка активного POI (outline/halo)</div>
+    <div class="cell-item">Подписи маркеров всегда видимы</div>
+    <div class="cell-item">Список всех POI в боковой панели</div>
+    <div class="cell-item">AR-слой для поверх видео (мобайл)</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Включить STT — голосовой ввод вопросов</div>
+    <div class="cell-item">Показывать чат частично, не перекрывая сцену</div>
+    <div class="cell-item">Автосохранение истории диалогов в localStorage</div>
+    <div class="cell-item">Мультиязычный ввод (EN/AR переключение)</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Прогресс-индикатор (3/10 остановок)</div>
+    <div class="cell-item">Мобильные кнопки «Назад» / «Вперёд»</div>
+    <div class="cell-item">Режим «Я хочу совершить Хадж» — образовательный</div>
+    <div class="cell-item">Bookmarks — сохранить любимые точки</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Кнопка «Поделиться фото» (Web Share API)</div>
+    <div class="cell-item">Zoom-жест в PhotoViewer</div>
+    <div class="cell-item">Подписи и источники к фотографиям</div>
+    <div class="cell-item">Сравнение «сейчас / исторически»</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">Звук включён по умолчанию (с предупреждением)</div>
+    <div class="cell-item">Единый экран настроек (не в меню)</div>
+    <div class="cell-item">Выбор голоса ИИ в профиле</div>
+    <div class="cell-item">Персонализированное приветствие по имени</div>
+  </div></div>
+
+  <div class="cell opp"><div class="cell-items">
+    <div class="cell-item">«Скоро: Мина, Арафат» с подпиской на уведомления</div>
+    <div class="cell-item">«Продолжить с последнего места» при возврате</div>
+    <div class="cell-item">Реферальная/sharing механика</div>
+    <div class="cell-item">Коллаборация: совместный тур с друзьями</div>
+  </div></div>
+
+</div><!-- end journey-grid -->
+</div><!-- end journey-wrap -->
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div>
+    <div class="footer-section-title">Ключевые инсайты</div>
+    <div class="footer-list">
+      <div class="footer-item">Критический момент — загрузка (этап 3): пользователь рискует уйти без контента-заглушки</div>
+      <div class="footer-item">Пик вовлечённости — этапы 7–9 (ИИ + тур + фото): здесь максимальное время в сессии</div>
+      <div class="footer-item">Звук выключен по умолчанию — большинство пользователей никогда не включают его</div>
+      <div class="footer-item">STT (голосовой ввод) реализован, но отключён — потенциально убийственная фича</div>
+      <div class="footer-item">4 недоступных локации создают ощущение «демо», а не полноценного продукта</div>
+    </div>
+  </div>
+  <div>
+    <div class="footer-section-title">Приоритет исправлений (Quick Wins)</div>
+    <div class="footer-list">
+      <div class="footer-item"><strong style="color:var(--accent-red)">P0:</strong> Контентная заглушка на время загрузки 3D-сцены</div>
+      <div class="footer-item"><strong style="color:var(--accent-red)">P0:</strong> Включить STT — голосовой ввод вопросов к ИИ</div>
+      <div class="footer-item"><strong style="color:var(--gold)">P1:</strong> Прогресс-бар виртуального тура (шаг N из 10)</div>
+      <div class="footer-item"><strong style="color:var(--gold)">P1:</strong> Мобильные кнопки навигации по туру (сейчас только клавиатура)</div>
+      <div class="footer-item"><strong style="color:var(--accent-green)">P2:</strong> Web Share API для фотографий</div>
+      <div class="footer-item"><strong style="color:var(--accent-green)">P2:</strong> «Скоро открытие» для Мина / Арафат + подписка</div>
+    </div>
+  </div>
+  <div>
+    <div class="footer-section-title">Метрики для отслеживания</div>
+    <div class="footer-list">
+      <div class="footer-item">Bounce rate на этапе загрузки (до reveal-анимации)</div>
+      <div class="footer-item">% пользователей, начавших виртуальный тур</div>
+      <div class="footer-item">Среднее количество вопросов к ИИ за сессию</div>
+      <div class="footer-item">% пользователей с включённым звуком/голосом</div>
+      <div class="footer-item">Retention: возврат к приложению после 1-го визита</div>
+      <div class="footer-item">Наиболее популярные POI (по click heatmap)</div>
+      <div class="footer-item">Время до первого взаимодействия с чатом</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
